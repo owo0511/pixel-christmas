@@ -72,6 +72,25 @@
         },
         "$other": {
           ".validate": false
+        },
+        "players": {
+          "$uid": {
+            ".validate": "$uid === auth.uid || newData.val() === data.val()",
+            "name": {
+              ".validate": "newData.isString() && newData.val().length <= 60"
+            },
+            "role": {
+              ".validate": "newData.val() === '爸爸' || newData.val() === '媽媽'"
+            },
+            "connections": {
+              "$id": {
+                ".validate": "newData.val() === true"
+              }
+            },
+            "$other": {
+              ".validate": false
+            }
+          }
         }
       }
     }

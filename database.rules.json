@@ -75,7 +75,7 @@
         },
         "players": {
           "$uid": {
-            ".validate": "$uid === auth.uid || newData.val() === data.val()",
+            ".validate": "newData.hasChildren(['name','role'])",
             "name": {
               ".validate": "newData.isString() && newData.val().length <= 60"
             },

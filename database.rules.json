@@ -80,11 +80,11 @@
               ".validate": "newData.isString() && newData.val().length <= 60"
             },
             "role": {
-              ".validate": "newData.val() === '爸爸' || newData.val() === '媽媽'"
+              ".validate": "newData.val() === '爸爸' || newData.val() === '媽媽' || newData.val() === '親戚'"
             },
             "connections": {
               "$id": {
-                ".validate": "newData.val() === true"
+                ".validate": "newData.val() === true || (newData.isNumber() && newData.val() <= now)"
               }
             },
             "$other": {

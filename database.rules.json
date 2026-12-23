@@ -1,0 +1,79 @@
+{
+  "rules": {
+    ".read": false,
+    ".write": false,
+    "trees": {
+      "$room": {
+        ".read": "auth != null && $room.matches(/^[a-f0-9]{32}$/)",
+        ".write": "auth != null && $room.matches(/^[a-f0-9]{32}$/) && newData.exists()",
+        ".validate": "newData.hasChildren(['gold','pet','name','tree','bg'])",
+        "gold": {
+          ".validate": "newData.isNumber() && newData.val() >= 0 && newData.val() <= 100000000"
+        },
+        "pet": {
+          ".validate": "newData.isString() && newData.val().length <= 64"
+        },
+        "name": {
+          ".validate": "newData.isString() && newData.val().length <= 40"
+        },
+        "tree": {
+          ".validate": "newData.isNumber() && newData.val() >= 0 && newData.val() <= 3 && newData.val() % 1 == 0"
+        },
+        "bg": {
+          ".validate": "newData.isNumber() && newData.val() >= 0 && newData.val() <= 3 && newData.val() % 1 == 0"
+        },
+        "bag": {
+          "$id": {
+            ".validate": "newData.hasChildren(['value','image'])",
+            "value": {
+              ".validate": "newData.isString() && newData.val().length <= 12000"
+            },
+            "image": {
+              ".validate": "newData.isBoolean()"
+            },
+            "$other": {
+              ".validate": false
+            }
+          }
+        },
+        "items": {
+          "$id": {
+            ".validate": "newData.hasChildren(['value','image','x','y'])",
+            "value": {
+              ".validate": "newData.isString() && newData.val().length <= 12000"
+            },
+            "image": {
+              ".validate": "newData.isBoolean()"
+            },
+            "x": {
+              ".validate": "newData.isNumber() && newData.val() >= 0 && newData.val() <= 100"
+            },
+            "y": {
+              ".validate": "newData.isNumber() && newData.val() >= 0 && newData.val() <= 100"
+            },
+            "$other": {
+              ".validate": false
+            }
+          }
+        },
+        "letters": {
+          "$id": {
+            ".validate": "newData.hasChildren(['from','text'])",
+            "from": {
+              ".validate": "newData.isString() && newData.val().length <= 60"
+            },
+            "text": {
+              ".validate": "newData.isString() && newData.val().length <= 1000"
+            },
+            "$other": {
+              ".validate": false
+            }
+          }
+        },
+        "$other": {
+          ".validate": false
+        }
+      }
+    }
+  }
+}
